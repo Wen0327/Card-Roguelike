@@ -1,0 +1,92 @@
+[
+  {
+    "card_id": "fire_atk_001",
+    "card_name": "火花濺射",
+    "card_type": "attack",
+    "card_attribute": "fire",
+    "card_cost": 1,
+    "card_effect": 12,
+    "card_description": "發射小火花灼燒敵人"
+  },
+  {
+    "card_id": "fire_atk_002",
+    "card_name": "火焰彈",
+    "card_type": "attack",
+    "card_attribute": "fire",
+    "card_cost": 2,
+    "card_effect": 22,
+    "card_description": "投擲火焰彈炸傷敵人"
+  },
+  {
+    "card_id": "fire_atk_003",
+    "card_name": "烈焰衝擊",
+    "card_type": "attack",
+    "card_attribute": "fire",
+    "card_cost": 3,
+    "card_effect": 35,
+    "card_description": "釋放烈焰衝擊波"
+  },
+  {
+    "card_id": "fire_atk_004",
+    "card_name": "炎之劍",
+    "card_type": "attack",
+    "card_attribute": "fire",
+    "card_cost": 4,
+    "card_effect": 48,
+    "card_description": "凝聚火焰之劍斬擊敵人"
+  },
+  {
+    "card_id": "fire_atk_005",
+    "card_name": "業火焚身",
+    "card_type": "attack",
+    "card_attribute": "fire",
+    "card_cost": 5,
+    "card_effect": 60,
+    "card_description": "烈焰將敵人吞噬"
+  },
+  {
+    "card_id": "fire_atk_006",
+    "card_name": "火龍爆破",
+    "card_type": "attack",
+    "card_attribute": "fire",
+    "card_cost": 6,
+    "card_effect": 75,
+    "card_description": "召喚火龍吐息攻擊敵人"
+  },
+  {
+    "card_id": "fire_atk_007",
+    "card_name": "煉獄火海",
+    "card_type": "attack",
+    "card_attribute": "fire",
+    "card_cost": 7,
+    "card_effect": 88,
+    "card_description": "製造煉獄般的火海吞沒敵人"
+  },
+  {
+    "card_id": "fire_atk_008",
+    "card_name": "爆炎風暴",
+    "card_type": "attack",
+    "card_attribute": "fire",
+    "card_cost": 8,
+    "card_effect": 102,
+    "card_description": "引發爆炸性的火焰風暴"
+  },
+  {
+    "card_id": "fire_atk_009",
+    "card_name": "太陽核爆",
+    "card_type": "attack",
+    "card_attribute": "fire",
+    "card_cost": 9,
+    "card_effect": 118,
+    "card_description": "釋放如太陽般的爆炸能量"
+  },
+  {
+    "card_id": "fire_atk_010",
+    "card_name": "炎神審判",
+    "card_type": "attack",
+    "card_attribute": "fire",
+    "card_cost": 10,
+    "card_effect": 135,
+    "card_description": "召喚炎神之力對敵人降下審判"
+  }
+]

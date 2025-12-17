@@ -1,0 +1,92 @@
+[
+  {
+    "card_id": "water_atk_001",
+    "card_name": "水花飛濺",
+    "card_type": "attack",
+    "card_attribute": "water",
+    "card_cost": 1,
+    "card_effect": 12,
+    "card_description": "噴射出小水花攻擊敵人"
+  },
+  {
+    "card_id": "water_atk_002",
+    "card_name": "水流衝擊",
+    "card_type": "attack",
+    "card_attribute": "water",
+    "card_cost": 2,
+    "card_effect": 22,
+    "card_description": "以強力水流衝擊敵人"
+  },
+  {
+    "card_id": "water_atk_003",
+    "card_name": "漩渦打擊",
+    "card_type": "attack",
+    "card_attribute": "water",
+    "card_cost": 3,
+    "card_effect": 35,
+    "card_description": "製造漩渦捲入敵人造成傷害"
+  },
+  {
+    "card_id": "water_atk_004",
+    "card_name": "水刃斬",
+    "card_type": "attack",
+    "card_attribute": "water",
+    "card_cost": 4,
+    "card_effect": 48,
+    "card_description": "凝聚水刃斬向敵人"
+  },
+  {
+    "card_id": "water_atk_005",
+    "card_name": "激流猛擊",
+    "card_type": "attack",
+    "card_attribute": "water",
+    "card_cost": 5,
+    "card_effect": 60,
+    "card_description": "召喚激流重創敵人"
+  },
+  {
+    "card_id": "water_atk_006",
+    "card_name": "冰錐突刺",
+    "card_type": "attack",
+    "card_attribute": "water",
+    "card_cost": 6,
+    "card_effect": 75,
+    "card_description": "凍結水分形成冰錐刺穿敵人"
+  },
+  {
+    "card_id": "water_atk_007",
+    "card_name": "海嘯衝擊",
+    "card_type": "attack",
+    "card_attribute": "water",
+    "card_cost": 7,
+    "card_effect": 88,
+    "card_description": "引發小型海嘯淹沒敵人"
+  },
+  {
+    "card_id": "water_atk_008",
+    "card_name": "水龍捲",
+    "card_type": "attack",
+    "card_attribute": "water",
+    "card_cost": 8,
+    "card_effect": 102,
+    "card_description": "召喚水龍捲風暴襲擊敵人"
+  },
+  {
+    "card_id": "water_atk_009",
+    "card_name": "深海重壓",
+    "card_type": "attack",
+    "card_attribute": "water",
+    "card_cost": 9,
+    "card_effect": 118,
+    "card_description": "以深海壓力重壓敵人"
+  },
+  {
+    "card_id": "water_atk_010",
+    "card_name": "水神降臨",
+    "card_type": "attack",
+    "card_attribute": "water",
+    "card_cost": 10,
+    "card_effect": 135,
+    "card_description": "召喚水神之力對敵人造成毀滅性打擊"
+  }
+]
