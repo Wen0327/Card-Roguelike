@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { useBattle } from "../../hooks/useBattle";
-import { CircularHP } from "../Player/CircularHP";
-import { Enemy } from "../Enemy/Enemy";
-import { EnemyDetail } from "../Enemy/EnemyDetail";
-import { Card } from "../Card/Card";
-import { GameMenu } from "../Menu/GameMenu";
-import { ControlPanel } from "./ControlPanel";
-import { HandArea } from "../Hand/HandArea";
-import "./BattleScene.css";
+import React, { useEffect, useState } from 'react';
+import { useBattle } from '../../hooks/useBattle';
+import { CircularHP } from '../Player/CircularHP';
+import { Enemy } from '../Enemy/Enemy';
+import { EnemyDetail } from '../Enemy/EnemyDetail';
+import { Card } from '../Card/Card';
+import { GameMenu } from '../Menu/GameMenu';
+import { ControlPanel } from './ControlPanel';
+import { HandArea } from '../Hand/HandArea';
+import './BattleScene.css';
 
 export const BattleScene = ({ playerDeck, enemy, onBackToMenu }) => {
   const {
@@ -18,26 +18,33 @@ export const BattleScene = ({ playerDeck, enemy, onBackToMenu }) => {
     turnCount,
     battleLog,
     gameState,
+    cardsToDiscard,
     initializeBattle,
     playCard,
     endTurn,
+    clearDiscardedCards,
   } = useBattle(playerDeck, enemy);
 
   // 選中的敵人（用於顯示詳情）
   const [selectedEnemy, setSelectedEnemy] = useState(null);
+  
+  // Debug: 監控傳遞到 BattleScene 的 cardsToDiscard
+  useEffect(() => {
+    console.log('📦 BattleScene 接收到 cardsToDiscard:', cardsToDiscard);
+  }, [cardsToDiscard]);
 
   useEffect(() => {
     initializeBattle();
   }, [initializeBattle]);
 
   const handleCardClick = (card) => {
-    if (gameState === "ongoing") {
+    if (gameState === 'ongoing') {
       playCard(card);
     }
   };
 
   const handleEndTurn = () => {
-    if (gameState === "ongoing") {
+    if (gameState === 'ongoing') {
       endTurn();
     }
   };
@@ -73,28 +80,25 @@ export const BattleScene = ({ playerDeck, enemy, onBackToMenu }) => {
       {/* 主要戰鬥區域 */}
       <div className="battle-main-area">
         {/* 左側：敵人詳情 */}
-        <div
-          className="battle-enemy-detail"
-          onClick={(e) => e.stopPropagation()}
-        >
+        <div className="battle-enemy-detail" onClick={(e) => e.stopPropagation()}>
           <EnemyDetail enemy={selectedEnemy} />
         </div>
 
         {/* 中間：敵人圖片 */}
         <div className="battle-center">
-          <Enemy
-            enemy={currentEnemy}
+          <Enemy 
+            enemy={currentEnemy} 
             onClick={handleEnemyClick}
             isSelected={selectedEnemy?.id === currentEnemy?.id}
           />
-
-          {gameState === "victory" && (
+          
+          {gameState === 'victory' && (
             <div className="game-result victory">
               <h2>🎉 勝利！ 🎉</h2>
             </div>
           )}
-
-          {gameState === "defeat" && (
+          
+          {gameState === 'defeat' && (
             <div className="game-result defeat">
               <h2>💀 失敗... 💀</h2>
             </div>
@@ -107,7 +111,7 @@ export const BattleScene = ({ playerDeck, enemy, onBackToMenu }) => {
             mp={player.mp}
             maxMp={player.maxMp}
             onEndTurn={handleEndTurn}
-            disabled={gameState !== "ongoing"}
+            disabled={gameState !== 'ongoing'}
           />
         </div>
       </div>
@@ -119,10 +123,14 @@ export const BattleScene = ({ playerDeck, enemy, onBackToMenu }) => {
           onCardClick={handleCardClick}
           playerMp={player.mp}
           gameState={gameState}
+          cardsToDiscard={cardsToDiscard}
+          onDiscardComplete={clearDiscardedCards}
         />
 
         {/* 右下：牌組剩餘 */}
-        <div className="deck-remaining">牌組剩餘：{battleDeck.length}</div>
+        <div className="deck-remaining">
+          牌組剩餘：{battleDeck.length}
+        </div>
       </div>
     </div>
   );

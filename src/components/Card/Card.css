@@ -17,8 +17,8 @@
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
+/* 移除 disabled 變暗效果 - 玩家要求 */
 .card-disabled {
-  opacity: 0.5;
   cursor: not-allowed;
 }
 
