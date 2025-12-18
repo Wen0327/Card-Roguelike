@@ -50,7 +50,7 @@
   min-height: 0;
 }
 
-.battle-log-side {
+.battle-enemy-detail {
   flex: 0 0 280px;
 }
 
@@ -68,52 +68,6 @@
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-}
-
-/* 戰鬥日誌 */
-.battle-log {
-  background: rgba(0, 0, 0, 0.5);
-  padding: 15px;
-  border-radius: 12px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  max-height: 500px;
-}
-
-.battle-log h3 {
-  color: white;
-  margin: 0 0 10px 0;
-  font-size: 16px;
-  text-align: center;
-}
-
-.log-content {
-  flex: 1;
-  overflow-y: auto;
-  color: white;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.log-entry {
-  padding: 6px 10px;
-  margin-bottom: 4px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
-  animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateX(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
 }
 
 /* 遊戲結果 */
@@ -161,26 +115,7 @@
   border-radius: 16px;
   border: 2px solid rgba(255, 255, 255, 0.2);
   position: relative;
-}
-
-.hand-area {
-  margin-bottom: 0;
-}
-
-.hand-cards {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-  min-height: 220px;
-  align-items: center;
-}
-
-.empty-hand {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 18px;
-  text-align: center;
-  width: 100%;
+  overflow: visible; /* 允許卡片 hover 時浮起 */
 }
 
 .deck-remaining {
@@ -217,12 +152,8 @@
 
 /* 平板 (768px - 1024px) */
 @media (max-width: 1024px) {
-  .battle-log-side {
+  .battle-enemy-detail {
     flex: 0 0 220px;
-  }
-
-  .battle-log {
-    font-size: 12px;
   }
 
   .turn-info {
@@ -247,33 +178,15 @@
   }
 
   .battle-main-area {
-    flex-direction: column;
     gap: 15px;
   }
 
-  .battle-log-side {
-    order: 3;
-    flex: 0 0 auto;
-    max-height: 200px;
-  }
-
-  .battle-center {
-    order: 1;
-  }
-
-  .battle-controls {
-    order: 2;
-    justify-content: center;
-    width: 100%;
+  .battle-enemy-detail {
+    flex: 0 0 180px;
   }
 
   .battle-bottom {
     padding: 12px;
-  }
-
-  .hand-cards {
-    gap: 10px;
-    min-height: 180px;
   }
 
   .game-result {
@@ -306,35 +219,12 @@
     margin-bottom: 12px;
   }
 
-  .battle-log-side {
-    max-height: 150px;
-  }
-
-  .battle-log {
-    padding: 10px;
-  }
-
-  .battle-log h3 {
-    font-size: 14px;
-    margin-bottom: 8px;
-  }
-
-  .log-content {
-    font-size: 11px;
-  }
-
-  .log-entry {
-    padding: 4px 8px;
-    margin-bottom: 3px;
+  .battle-enemy-detail {
+    flex: 0 0 150px;
   }
 
   .battle-bottom {
     padding: 10px;
-  }
-
-  .hand-cards {
-    gap: 8px;
-    min-height: 150px;
   }
 
   .deck-remaining {
@@ -342,10 +232,6 @@
     padding: 3px 8px;
     bottom: 8px;
     right: 10px;
-  }
-
-  .empty-hand {
-    font-size: 14px;
   }
 
   .game-result {
@@ -370,6 +256,14 @@
   .turn-info {
     font-size: 11px;
     padding: 4px 10px;
+  }
+
+  .battle-main-area {
+    gap: 8px;
+  }
+
+  .battle-enemy-detail {
+    flex: 0 0 120px;
   }
 
   .hand-cards {

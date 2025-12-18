@@ -19,6 +19,7 @@ function App() {
 
   // 測試用敵人
   const testEnemy = {
+    id: "slime_001",
     name: "史萊姆",
     maxHp: 150,
     hp: 150,

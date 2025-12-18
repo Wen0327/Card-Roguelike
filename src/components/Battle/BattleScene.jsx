@@ -1,10 +1,12 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useBattle } from "../../hooks/useBattle";
 import { CircularHP } from "../Player/CircularHP";
 import { Enemy } from "../Enemy/Enemy";
+import { EnemyDetail } from "../Enemy/EnemyDetail";
 import { Card } from "../Card/Card";
 import { GameMenu } from "../Menu/GameMenu";
 import { ControlPanel } from "./ControlPanel";
+import { HandArea } from "../Hand/HandArea";
 import "./BattleScene.css";
 
 export const BattleScene = ({ playerDeck, enemy, onBackToMenu }) => {
@@ -20,6 +22,9 @@ export const BattleScene = ({ playerDeck, enemy, onBackToMenu }) => {
     playCard,
     endTurn,
   } = useBattle(playerDeck, enemy);
+
+  // 選中的敵人（用於顯示詳情）
+  const [selectedEnemy, setSelectedEnemy] = useState(null);
 
   useEffect(() => {
     initializeBattle();
@@ -37,10 +42,18 @@ export const BattleScene = ({ playerDeck, enemy, onBackToMenu }) => {
     }
   };
 
+  const handleEnemyClick = (enemy) => {
+    setSelectedEnemy(enemy);
+  };
+
+  const handleUnselectEnemy = () => {
+    setSelectedEnemy(null);
+  };
+
   return (
-    <div className="battle-scene">
+    <div className="battle-scene" onClick={handleUnselectEnemy}>
       {/* 頂部區域 */}
-      <div className="battle-top">
+      <div className="battle-top" onClick={(e) => e.stopPropagation()}>
         {/* 左上：選單 */}
         <div className="top-left">
           <GameMenu onBackToMenu={onBackToMenu} />
@@ -59,23 +72,21 @@ export const BattleScene = ({ playerDeck, enemy, onBackToMenu }) => {
 
       {/* 主要戰鬥區域 */}
       <div className="battle-main-area">
-        {/* 左側：戰鬥日誌（桌面版） */}
-        <div className="battle-log-side">
-          <div className="battle-log">
-            <h3>戰鬥記錄</h3>
-            <div className="log-content">
-              {battleLog.map((log, index) => (
-                <div key={index} className="log-entry">
-                  {log}
-                </div>
-              ))}
-            </div>
-          </div>
+        {/* 左側：敵人詳情 */}
+        <div
+          className="battle-enemy-detail"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <EnemyDetail enemy={selectedEnemy} />
         </div>
 
-        {/* 中間：敵人 */}
+        {/* 中間：敵人圖片 */}
         <div className="battle-center">
-          <Enemy enemy={currentEnemy} />
+          <Enemy
+            enemy={currentEnemy}
+            onClick={handleEnemyClick}
+            isSelected={selectedEnemy?.id === currentEnemy?.id}
+          />
 
           {gameState === "victory" && (
             <div className="game-result victory">
@@ -91,7 +102,7 @@ export const BattleScene = ({ playerDeck, enemy, onBackToMenu }) => {
         </div>
 
         {/* 右側：控制面板 */}
-        <div className="battle-controls">
+        <div className="battle-controls" onClick={(e) => e.stopPropagation()}>
           <ControlPanel
             mp={player.mp}
             maxMp={player.maxMp}
@@ -102,25 +113,13 @@ export const BattleScene = ({ playerDeck, enemy, onBackToMenu }) => {
       </div>
 
       {/* 底部：手牌區 */}
-      <div className="battle-bottom">
-        <div className="hand-area">
-          <div className="hand-cards">
-            {hand.length === 0 ? (
-              <div className="empty-hand">沒有手牌</div>
-            ) : (
-              hand.map((card, index) => (
-                <Card
-                  key={`${card.card_id}-${index}`}
-                  card={card}
-                  onClick={handleCardClick}
-                  disabled={
-                    player.mp < card.card_cost || gameState !== "ongoing"
-                  }
-                />
-              ))
-            )}
-          </div>
-        </div>
+      <div className="battle-bottom" onClick={(e) => e.stopPropagation()}>
+        <HandArea
+          hand={hand}
+          onCardClick={handleCardClick}
+          playerMp={player.mp}
+          gameState={gameState}
+        />
 
         {/* 右下：牌組剩餘 */}
         <div className="deck-remaining">牌組剩餘：{battleDeck.length}</div>

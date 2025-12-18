@@ -51,26 +51,46 @@ export const useBattle = (playerDeck, enemy) => {
 
   // 回合開始抽牌
   const startTurn = useCallback(() => {
+    const MAX_HAND_SIZE = 8;
+    const drawCount = HAND_RULES.DRAW_PER_TURN;
+    
+    // 計算可以抽幾張（不超過手牌上限）
+    const availableSlots = MAX_HAND_SIZE - hand.length;
+    const actualDrawCount = Math.min(drawCount, availableSlots);
+    
+    if (actualDrawCount <= 0) {
+      addLog('手牌已滿，無法抽牌');
+      setTurnCount(prev => prev + 1);
+      addLog(`--- 第 ${turnCount + 1} 回合 ---`);
+      return;
+    }
+    
     if (battleDeck.length === 0) {
       // 如果牌組空了，將棄牌堆洗回牌組
       const shuffledDiscard = initializeBattleDeck(discardPile);
       setBattleDeck(shuffledDiscard);
       setDiscardPile([]);
       
-      const { drawnCards, remainingDeck } = drawCards(shuffledDiscard, HAND_RULES.DRAW_PER_TURN);
+      const { drawnCards, remainingDeck } = drawCards(shuffledDiscard, actualDrawCount);
       setBattleDeck(remainingDeck);
       setHand(prev => [...prev, ...drawnCards]);
       
       addLog('棄牌堆重新洗入牌組');
     } else {
-      const { drawnCards, remainingDeck } = drawCards(battleDeck, HAND_RULES.DRAW_PER_TURN);
+      const { drawnCards, remainingDeck } = drawCards(battleDeck, actualDrawCount);
       setBattleDeck(remainingDeck);
       setHand(prev => [...prev, ...drawnCards]);
+    }
+    
+    // 如果因為手牌滿而無法抽足夠的牌
+    if (actualDrawCount < drawCount) {
+      const discardedCount = drawCount - actualDrawCount;
+      addLog(`手牌已滿，${discardedCount} 張卡被丟棄`);
     }
 
     setTurnCount(prev => prev + 1);
     addLog(`--- 第 ${turnCount + 1} 回合 ---`);
-  }, [battleDeck, discardPile, turnCount]);
+  }, [battleDeck, discardPile, turnCount, hand.length]);
 
   // 使用卡片
   const playCard = useCallback((card) => {
@@ -123,10 +143,9 @@ export const useBattle = (playerDeck, enemy) => {
       addLog(`敵人攻擊，造成 ${enemyDamage} 點傷害`);
     }
 
-    // 回復 MP
     setPlayer(prev => ({
       ...prev,
-      mp: Math.min(prev.maxMp, prev.mp + 3) // 每回合回復 3 MP
+      mp: 10
     }));
 
     // 開始新回合
@@ -152,7 +171,6 @@ export const useBattle = (playerDeck, enemy) => {
   }, [player.hp, currentEnemy.hp, gameState, addLog]);
 
   return {
-    // 狀態
     player,
     enemy: currentEnemy,
     hand,
@@ -162,7 +180,6 @@ export const useBattle = (playerDeck, enemy) => {
     battleLog,
     gameState,
     
-    // 方法
     initializeBattle,
     playCard,
     endTurn,

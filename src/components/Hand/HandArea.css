@@ -1,0 +1,73 @@
+.hand-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 220px;
+  }
+  
+  .empty-hand {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 18px;
+    text-align: center;
+  }
+  
+  /* 交疊式手牌容器 */
+  .hand-cards-overlap {
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+  }
+  
+  /* 卡片包裝器 */
+  .card-wrapper {
+    position: relative;
+    transition: all 0.3s ease;
+    margin-left: calc(var(--card-offset) - 150px);
+  }
+  
+  .card-wrapper:first-child {
+    margin-left: 0;
+  }
+  
+  /* Hover 效果 */
+  .card-wrapper.hovered {
+    transform: translateY(-30px) scale(1.15);
+    z-index: 100 !important;
+  }
+  
+  /* 非 hover 的卡片變暗 */
+  .card-wrapper.dimmed {
+    opacity: 0.7;
+  }
+  
+  /* 響應式設計 */
+  @media (max-width: 768px) {
+    .hand-area {
+      min-height: 180px;
+    }
+  
+    .card-wrapper {
+      margin-left: calc(var(--card-offset) * 0.85 - 130px);
+    }
+  
+    .card-wrapper.hovered {
+      transform: translateY(-20px) scale(1.1);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .hand-area {
+      min-height: 150px;
+    }
+  
+    .card-wrapper {
+      margin-left: calc(var(--card-offset) * 0.7 - 110px);
+    }
+  
+    .card-wrapper.hovered {
+      transform: translateY(-15px) scale(1.08);
+    }
+  }

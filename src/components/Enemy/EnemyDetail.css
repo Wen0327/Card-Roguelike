@@ -1,0 +1,181 @@
+.enemy-detail {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    color: white;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .enemy-detail-empty {
+    /* background: rgba(0, 0, 0, 0.2); */
+    padding: 20px;
+    /* border-radius: 12px; */
+    /* border: 2px solid rgba(255, 255, 255, 0.1); */
+    height: 100%;
+    min-height: 200px;
+  }
+  
+  .detail-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .attribute-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  
+  .detail-header h3 {
+    margin: 0;
+    font-size: 22px;
+    color: #e74c3c;
+    flex: 1;
+  }
+  
+  .detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .detail-attack {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+  }
+  
+  .detail-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: bold;
+  }
+  
+  .detail-value {
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .attack-value {
+    color: #e74c3c;
+  }
+  
+  .detail-hp {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+  }
+  
+  .detail-label-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  
+  .detail-hp-text {
+    font-size: 16px;
+    font-weight: bold;
+  }
+  
+  .detail-hp-bar-bg {
+    background: rgba(255, 255, 255, 0.2);
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .detail-hp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+  }
+  
+  /* 響應式設計 */
+  @media (max-width: 768px) {
+    .enemy-detail {
+      padding: 15px;
+    }
+  
+    .enemy-detail-empty {
+      min-height: 150px;
+    }
+  
+    .attribute-badge {
+      width: 35px;
+      height: 35px;
+      font-size: 12px;
+    }
+  
+    .detail-header {
+      gap: 10px;
+    }
+  
+    .detail-header h3 {
+      font-size: 18px;
+    }
+  
+    .detail-label {
+      font-size: 12px;
+    }
+  
+    .detail-value {
+      font-size: 16px;
+    }
+  
+    .detail-hp-text {
+      font-size: 14px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .enemy-detail {
+      padding: 12px;
+    }
+  
+    .enemy-detail-empty {
+      min-height: 120px;
+    }
+  
+    .attribute-badge {
+      width: 32px;
+      height: 32px;
+      font-size: 11px;
+    }
+  
+    .detail-header {
+      gap: 8px;
+    }
+  
+    .detail-header h3 {
+      font-size: 16px;
+    }
+  
+    .detail-content {
+      gap: 12px;
+    }
+  
+    .detail-attribute,
+    .detail-attack,
+    .detail-hp {
+      padding: 10px;
+    }
+  }
