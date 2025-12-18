@@ -1,0 +1,113 @@
+.circular-hp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .hp-circle-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+  }
+  
+  .hp-circle {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  
+  .hp-circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-width: 8;
+  }
+  
+  .hp-circle-progress {
+    fill: none;
+    stroke: #e74c3c;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.3s ease, opacity 0.3s ease;
+    filter: drop-shadow(0 0 8px rgba(231, 76, 60, 0.6));
+  }
+  
+  .hp-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    color: white;
+    font-weight: bold;
+  }
+  
+  .hp-current {
+    font-size: 32px;
+  }
+  
+  .hp-divider {
+    font-size: 20px;
+    opacity: 0.6;
+  }
+  
+  .hp-max {
+    font-size: 20px;
+    opacity: 0.8;
+  }
+  
+  .hp-label {
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  /* 響應式設計 */
+  @media (max-width: 768px) {
+    .hp-circle-container {
+      width: 80px;
+      height: 80px;
+    }
+  
+    .hp-current {
+      font-size: 24px;
+    }
+  
+    .hp-divider,
+    .hp-max {
+      font-size: 16px;
+    }
+  
+    .hp-label {
+      font-size: 12px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .hp-circle-container {
+      width: 60px;
+      height: 60px;
+    }
+  
+    .hp-circle-bg,
+    .hp-circle-progress {
+      stroke-width: 6;
+    }
+  
+    .hp-current {
+      font-size: 18px;
+    }
+  
+    .hp-divider,
+    .hp-max {
+      font-size: 12px;
+    }
+  
+    .hp-label {
+      font-size: 10px;
+    }
+  }
